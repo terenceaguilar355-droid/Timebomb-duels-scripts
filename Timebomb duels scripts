@@ -1,0 +1,24 @@
+-- Server-side script
+local bombRange = 10 -- adjust this value to change the bomb's reach
+
+local function isPlayerInRange(player, bombPosition)
+    local character = player.Character
+    if character then
+        local primaryPart = character.PrimaryPart or character:FindFirstChild("Torso") or character:FindFirstChild("UpperTorso")
+        if primaryPart then
+            local distance = (primaryPart.Position - bombPosition).Magnitude
+            return distance <= bombRange
+        end
+    end
+    return false
+end
+
+-- Example usage:
+local bomb = game.Workspace.Bomb
+local bombPosition = bomb.Position
+
+for _, player in pairs(game.Players:GetPlayers()) do
+    if isPlayerInRange(player, bombPosition) then
+        -- player is in range, apply bomb effect
+    end
+end
